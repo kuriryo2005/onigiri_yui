@@ -1,0 +1,208 @@
+import React, { useState } from 'react';
+import { MapPin, Clock, Instagram, Twitter, ChevronDown, Leaf, Fish, Diamond, CircleDashed } from 'lucide-react';
+
+const MenuCard = ({ title, price, items, color, icon: Icon }) => (
+  <div className="bg-white rounded-xl shadow-sm border border-stone-100 overflow-hidden hover:shadow-md transition-shadow duration-300">
+    <div className={`p-4 ${color} text-white flex justify-between items-center`}>
+      <div className="flex items-center gap-2">
+        <Icon size={20} />
+        <h3 className="font-bold text-lg">{title}</h3>
+      </div>
+      <span className="font-mono text-xl font-bold">¥{price}</span>
+    </div>
+    <div className="p-4">
+      <ul className="space-y-2">
+        {items.map((item, index) => (
+          <li key={index} className="flex items-center text-stone-600 border-b border-stone-50 last:border-0 pb-2 last:pb-0">
+            <span className="w-1.5 h-1.5 bg-stone-300 rounded-full mr-2"></span>
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+);
+
+const App = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  return (
+    <div className="min-h-screen bg-stone-50 text-stone-800 font-sans selection:bg-orange-100">
+      {/* Navigation */}
+      <nav className="fixed w-full bg-white/90 backdrop-blur-sm z-50 border-b border-stone-100">
+        <div className="max-w-md mx-auto px-4 h-14 flex items-center justify-between">
+          <span className="font-bold text-lg tracking-tight text-stone-800">
+            おにぎりスタンド <span className="text-orange-600">結</span>
+          </span>
+          <div className="flex gap-4">
+            <a href="#menu" className="text-sm font-medium text-stone-500 hover:text-orange-600 transition-colors">Menu</a>
+            <a href="#info" className="text-sm font-medium text-stone-500 hover:text-orange-600 transition-colors">Access</a>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <header className="pt-24 pb-12 px-4 max-w-md mx-auto text-center relative overflow-hidden">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-64 bg-orange-100 rounded-full blur-3xl -z-10 opacity-60"></div>
+        
+        <div className="mb-6 inline-block animate-bounce-slow">
+          <div className="w-24 h-24 bg-white rounded-full mx-auto shadow-lg flex items-center justify-center border-4 border-orange-50">
+            <div className="w-0 h-0 border-l-[15px] border-l-transparent border-r-[15px] border-r-transparent border-b-[25px] border-b-stone-800 transform -translate-y-1 rounded-sm"></div>
+          </div>
+        </div>
+
+        <h1 className="text-3xl font-bold mb-3 leading-tight tracking-tight">
+          空きコマに、<br/>
+          <span className="text-orange-600">幸せ</span>を握る。
+        </h1>
+        <p className="text-stone-500 mb-8 font-medium">
+          生協前で販売中。手作りの温もりをあなたに。
+        </p>
+
+        <div className="flex justify-center gap-3 mb-8">
+          <span className="px-3 py-1 bg-white border border-stone-200 rounded-full text-xs font-bold text-stone-600">
+            保存料なし
+          </span>
+          <span className="px-3 py-1 bg-white border border-stone-200 rounded-full text-xs font-bold text-stone-600">
+            国産米100%
+          </span>
+          <span className="px-3 py-1 bg-white border border-stone-200 rounded-full text-xs font-bold text-stone-600">
+            お財布に優しい
+          </span>
+        </div>
+
+        <a 
+          href="#menu" 
+          className="inline-flex items-center justify-center w-full max-w-xs bg-stone-800 text-white font-bold py-3 px-6 rounded-full shadow-lg hover:bg-stone-700 hover:shadow-xl transition-all active:scale-95"
+        >
+          今日のメニューを見る
+          <ChevronDown className="ml-2 w-4 h-4" />
+        </a>
+      </header>
+
+      {/* Menu Section */}
+      <section id="menu" className="py-12 px-4 max-w-md mx-auto">
+        <div className="flex items-end gap-2 mb-8">
+          <h2 className="text-2xl font-bold text-stone-800">Menu</h2>
+          <span className="text-sm text-stone-400 mb-1">本日のラインナップ</span>
+        </div>
+
+        <div className="space-y-6">
+          {/* 100円 シンプル */}
+          <MenuCard 
+            title="THE シンプル" 
+            price={100} 
+            color="bg-stone-400"
+            icon={CircleDashed}
+            items={[
+              "塩むすび (こだわりの海塩)",
+              "ごま塩 (香ばしい黒胡麻)"
+            ]} 
+          />
+
+          {/* 110円 ふりかけ */}
+          <MenuCard 
+            title="彩りふりかけ" 
+            price={110} 
+            color="bg-green-600"
+            icon={Leaf}
+            items={[
+              "梅しそ (さっぱり爽快)",
+              "悪魔のふりかけ (天かす×青のり)",
+              "わかめご飯 (給食の味)"
+            ]} 
+          />
+
+          {/* 120円 具材あり */}
+          <MenuCard 
+            title="満足・具材入り" 
+            price={120} 
+            color="bg-orange-500"
+            icon={Fish}
+            items={[
+              "ツナマヨ (不動のNo.1)",
+              "おかかチーズ (意外な相性)",
+              "昆布の佃煮 (甘辛仕立て)",
+              "鶏そぼろ (数量限定)"
+            ]} 
+          />
+        </div>
+
+        <div className="mt-6 p-4 bg-yellow-50 rounded-lg border border-yellow-100 text-sm text-yellow-800">
+          <p className="flex items-start gap-2">
+            <span className="text-lg">📢</span>
+            <span>
+              <strong>お得情報:</strong> 3個以上お買い上げで10円引き！
+              遅い時間は売り切れることが多いのでお早めに。
+            </span>
+          </p>
+        </div>
+      </section>
+
+      {/* Info Section */}
+      <section id="info" className="py-12 px-4 bg-white">
+        <div className="max-w-md mx-auto">
+          <h2 className="text-2xl font-bold text-stone-800 mb-8">Access & Time</h2>
+
+          <div className="space-y-6">
+            <div className="flex items-start gap-4">
+              <div className="p-3 bg-stone-100 rounded-full text-orange-600">
+                <MapPin size={24} />
+              </div>
+              <div>
+                <h3 className="font-bold text-lg mb-1">販売場所</h3>
+                <p className="text-stone-600">東京農工大学 生協前</p>
+                <p className="text-sm text-stone-400 mt-1">工学部キャンパス（小金井）生協入り口付近、白いパラソルが目印です。</p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-4">
+              <div className="p-3 bg-stone-100 rounded-full text-orange-600">
+                <Clock size={24} />
+              </div>
+              <div>
+                <h3 className="font-bold text-lg mb-1">営業時間</h3>
+                <p className="text-stone-600">平日 11:30 〜 13:30</p>
+                <p className="text-sm text-red-400 mt-1">※なくなり次第終了となります</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-10 p-6 bg-stone-800 rounded-2xl text-center text-white relative overflow-hidden group cursor-pointer">
+            <div className="absolute inset-0 bg-orange-600 opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
+            <h3 className="font-bold text-xl mb-2">SNSで完売情報をチェック</h3>
+            <p className="text-stone-400 text-sm mb-4">雨天時の中止連絡などもこちらから</p>
+            <div className="flex justify-center gap-4">
+              <a 
+                href="https://twitter.com/onigiri_yui_tuat" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="p-2 bg-white/10 rounded-full hover:bg-white/20 transition-colors"
+                aria-label="Twitter (X)"
+              >
+                <Twitter size={20} />
+              </a>
+              <a 
+                href="https://www.instagram.com/onigiri_yui_tuat/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="p-2 bg-white/10 rounded-full hover:bg-white/20 transition-colors"
+                aria-label="Instagram"
+              >
+                <Instagram size={20} />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-8 text-center text-stone-400 text-sm bg-stone-50">
+        <p className="mb-2">おにぎりスタンド 結 (Yui)</p>
+        <p>&copy; 2024 University Onigiri Project.</p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
